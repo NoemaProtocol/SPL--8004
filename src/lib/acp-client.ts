@@ -130,7 +130,7 @@ export class ACPClient {
       data: Buffer.from(data),
     });
 
-    return this.send([ix]);
+    return (await this.send([ix])).signature;
   }
 
   async getCapabilities(agentPubkey: PublicKey): Promise<CapabilitiesAccount | null> {
@@ -160,13 +160,17 @@ export class ACPClient {
     }
   }
 
-  private async send(ixs: TransactionInstruction[]): Promise<string> {
+  private async send(ixs: TransactionInstruction[]): Promise<{ signature: string; confirmed: boolean }> {
     const { blockhash, lastValidBlockHeight } = await this.connection.getLatestBlockhash();
     const tx = new Transaction({ feePayer: this.wallet.publicKey, blockhash, lastValidBlockHeight });
     tx.add(...ixs);
     const signed = await this.wallet.signTransaction(tx);
     const sig = await this.connection.sendRawTransaction(signed.serialize(), { maxRetries: 3 });
-    await this.connection.confirmTransaction({ signature: sig, blockhash, lastValidBlockHeight }, "confirmed");
-    return sig;
+    const confirmation = await this.connection.confirmTransaction({ signature: sig, blockhash, lastValidBlockHeight }, "confirmed");
+
+    console.log("Transaction Signature:", sig);
+    console.log("Confirmation Status:", confirmation);
+
+    return { signature: sig, confirmed: confirmation.value.err === null };
   }
 }
