@@ -40,11 +40,11 @@ export default function Home() {
                 On-chain identity, verifiable reputation and instant USDC settlements for autonomous AI agents — built on Solana (SPL-8004).
               </p>
               <div className="flex items-center gap-4">
-                <Link to="/app" aria-label="Open application">
+                <a href="https://www.noemaprotocol.xyz/app" aria-label="Open application" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" className="bg-slate-900 hover:bg-slate-800 flex items-center gap-2">
                     Start Building <ArrowRight className="w-5 h-5" />
                   </Button>
-                </Link>
+                </a>
                 <Link to="/documentation" aria-label="Read documentation">
                   <Button size="lg" variant="outline" className="border-slate-300 hover:bg-slate-50">
                     Read Docs
@@ -306,7 +306,7 @@ export default function Home() {
             <h2 className="text-3xl font-bold text-slate-900">Ready to Build?</h2>
             <p className="text-lg text-slate-600">Launch your AI agents on Solana in minutes.</p>
             <div className="flex items-center justify-center gap-4">
-              <a href={APP_BASE}>
+              <a href="https://www.noemaprotocol.xyz/app" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="bg-slate-900 hover:bg-slate-800">Start Building →</Button>
               </a>
               <Link to="/documentation">

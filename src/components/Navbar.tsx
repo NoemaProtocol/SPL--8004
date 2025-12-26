@@ -54,9 +54,9 @@ export const Navbar = () => {
           {/* Right area */}
           <div className="flex items-center gap-3">
             {/* Desktop - Start Building Button */}
-            <Link to="/app" aria-label="Open app dashboard" className="hidden md:block">
+            <a href="https://www.noemaprotocol.xyz/app" aria-label="Open app dashboard" className="hidden md:block" target="_blank" rel="noopener noreferrer">
               <Button className="bg-slate-900 hover:bg-slate-800">Start Building</Button>
-            </Link>
+            </a>
 
             {/* Mobile - Hamburger Menu */}
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -85,11 +85,11 @@ export const Navbar = () => {
                     </Link>
                   ))}
                   <div className="border-t border-slate-200 pt-4 mt-2">
-                    <Link to="/app" aria-label="Open app dashboard" className="block">
+                    <a href="https://www.noemaprotocol.xyz/app" aria-label="Open app dashboard" className="block" target="_blank" rel="noopener noreferrer">
                       <Button className="w-full bg-slate-900 hover:bg-slate-800">
                         Start Building
                       </Button>
-                    </Link>
+                    </a>
                   </div>
                 </div>
               </SheetContent>
